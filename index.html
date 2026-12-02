@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Starfield & Floating Particles (Dark Scenes) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fullscreen Confetti / Fireworks Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sound Control Pill -->
+  <button id="sound-toggle" class="sound-toggle hidden" aria-label="Toggle music">
+    <span class="sound-icon" id="sound-icon">🔊</span>
+    <span class="sound-label" id="sound-label">Music On</span>
+  </button>
+
+  <main id="app">
+    <!-- SCENE 0: Pastel Floral Bokeh Intro -->
+    <section id="scene-floral" class="scene active" data-theme="light">
+      <canvas id="floral-canvas"></canvas>
+    </section>
+
+    <!-- SCENE 1: Gift Box Unwrap -->
+    <section id="scene-unwrap" class="scene" data-theme="dark">
+      <div class="unwrap-card">
+        <div class="gift-icon-wrap" aria-hidden="true">
+          <div class="gift-glow"></div>
+          <span class="gift-emoji">🎁</span>
+        </div>
+        <p class="eyebrow-caps" id="intro-label">A SURPRISE FOR</p>
+        <h1 class="script-hero" id="intro-recipient">Varsha</h1>
+        <p class="muted-subtitle" id="intro-subtext">Ajai made this — just for you.</p>
+        <button id="btn-unwrap" class="btn-gold">
+          <span>Unwrap it</span>
+        </button>
+        <p class="sound-hint">🔊 Sound on for full magic</p>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Cupid Bow & Heart -->
+    <section id="scene-bow" class="scene" data-theme="cream">
+      <div class="bow-stage" id="bow-stage">
+        <p class="handwritten-note bow-top" id="bow-top-text">a little something, for you</p>
+
+        <div class="heart-target" id="heart-target">
+          <div class="heart-aura"></div>
+          <svg class="heart-svg" viewBox="0 0 120 110" aria-hidden="true">
+            <defs>
+              <radialGradient id="heartGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#ff9fb2" />
+                <stop offset="48%" stop-color="#ff4b6e" />
+                <stop offset="100%" stop-color="#c91d42" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M60 100 C60 100 10 68 10 34 C10 16 24 4 40 4 C50 4 57 10 60 16 C63 10 70 4 80 4 C96 4 110 16 110 34 C110 68 60 100 60 100 Z"
+              fill="url(#heartGrad)"
+            />
+          </svg>
+          <div class="mini-hearts-burst" id="mini-hearts-burst"></div>
+        </div>
+
+        <!-- Interactive Bow & Arrow SVG -->
+        <div class="bow-wrapper" id="bow-wrapper" title="Drag back and release!">
+          <svg id="bow-svg" viewBox="0 0 220 220" class="bow-svg">
+            <g id="bow-aim" transform="rotate(-55 110 105)">
+              <!-- Bow String -->
+              <path id="bow-string" d="M 110 32 Q 110 105 110 178" fill="none" stroke="#5b3e31" stroke-width="2.2" />
+              <!-- Wooden Bow Limb -->
+              <path
+                d="M 110 32 C 166 56, 166 154, 110 178"
+                fill="none"
+                stroke="#4a2e22"
+                stroke-width="6.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 110 32 C 166 56, 166 154, 110 178"
+                fill="none"
+                stroke="#8c5a43"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <!-- Arrow Group (points along +X from nock at 110 to tip at 208) -->
+              <g id="arrow-group" transform="translate(0, 0)">
+                <line x1="110" y1="105" x2="196" y2="105" stroke="#7c503c" stroke-width="3.5" stroke-linecap="round" />
+                <!-- Fletching feathers -->
+                <polygon points="114,105 100,98 109,105 100,112" fill="#ff5b79" />
+                <!-- Heart arrowhead -->
+                <path d="M 196 105 L 186 97 L 208 105 L 186 113 Z" fill="#e11d48" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <p class="pull-instruction" id="bow-instruction">PULL &amp; RELEASE</p>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Crimson Red Birthday Splash -->
+    <section id="scene-crimson" class="scene" data-theme="crimson">
+      <div class="crimson-content">
+        <p class="crimson-top" id="reveal-top-text">make a wish...</p>
+        <div class="crimson-title-wrap">
+          <h2 class="crimson-title" id="reveal-title">
+            <span>Happy</span>
+            <span>Birthday</span>
+          </h2>
+          <svg class="gold-swoosh" viewBox="0 0 420 55" aria-hidden="true">
+            <path
+              class="swoosh-path"
+              d="M 22 30 C 120 52, 310 50, 396 20 C 370 4, 150 6, 40 24"
+              fill="none"
+              stroke="#f5c96b"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <p class="crimson-bottom" id="reveal-bottom-text">to someone worth celebrating</p>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Blooming Heart Balloon Tree -->
+    <section id="scene-tree" class="scene" data-theme="cream">
+      <div class="tree-layout">
+        <div class="tree-copy">
+          <p class="tree-eyebrow" id="tree-eyebrow">it's officially your day</p>
+          <h2 class="tree-heading" id="tree-heading">
+            Happy Birthday,<br />
+            <span class="tree-name" id="tree-name">Arina</span>
+          </h2>
+          <p class="tree-subtext" id="tree-subtext">and just like that, you're turning 26 ✨</p>
+          <button id="btn-tree-next" class="btn-soft-dark">Continue ✨</button>
+        </div>
+        <div class="tree-canvas-wrap">
+          <canvas id="tree-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: Baking & Lighting the Birthday Cake -->
+    <section id="scene-cake" class="scene" data-theme="dark">
+      <div class="cake-stage" id="cake-stage">
+        <p class="cake-top-text" id="cake-top-text">First things first 🎂</p>
+
+        <div class="cake-builder" aria-hidden="true">
+          <div class="cake-candle" id="cake-candle">
+            <div class="candle-flame" id="candle-flame"></div>
+            <div class="candle-wick"></div>
+            <div class="candle-body"></div>
+          </div>
+          <div class="cake-layer layer-top" id="cake-layer-3">
+            <div class="icing-drip"></div>
+          </div>
+          <div class="cake-layer layer-mid" id="cake-layer-2">
+            <div class="cream-stripe"></div>
+          </div>
+          <div class="cake-layer layer-base" id="cake-layer-1">
+            <div class="cream-stripe"></div>
+          </div>
+          <div class="cake-plate" id="cake-plate"></div>
+        </div>
+
+        <p class="cake-status-text" id="cake-status-text">Baking something sweet...</p>
+        <h2 class="cake-wish-heading hidden" id="cake-wish-heading">Happy Birthday, Arina!</h2>
+        <p class="cake-tap-hint hidden" id="cake-tap-hint">Tap anywhere to continue</p>
+      </div>
+    </section>
+
+    <!-- SCENE 6: Pop the 5 Balloons -->
+    <section id="scene-balloons" class="scene" data-theme="dark">
+      <div class="balloons-stage">
+        <h2 class="section-heading" id="balloons-title">Pop the balloons 🎈</h2>
+        <p class="section-sub" id="balloons-subtitle">
+          5 balloons. Each one holds a reason you're loved. Pop them all 🎈
+        </p>
+
+        <div class="balloons-sky" id="balloons-sky"></div>
+
+        <div class="reasons-list" id="reasons-list"></div>
+
+        <div class="balloons-footer hidden" id="balloons-footer">
+          <p class="reasons-closing" id="balloons-footer-text">...and a thousand more reasons 💛</p>
+          <button id="btn-balloons-next" class="btn-gold">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6.5: Cinematic Multi-Photo Wall (Before Scene 7) -->
+    <section id="scene-collage" class="scene" data-theme="dark">
+      <canvas id="collage-bg-canvas" class="collage-bg-canvas" aria-hidden="true"></canvas>
+      <div class="collage-stage">
+        <h2 class="section-heading" id="collage-title">Every Smile, Every Moment 📸</h2>
+        <p class="section-sub" id="collage-subtitle">
+          So many memories together — tap any photo to zoom ✨
+        </p>
+
+        <div class="filmstrip-wrap">
+          <div class="filmstrip-row" id="filmstrip-row-1"></div>
+          <div class="filmstrip-row reverse" id="filmstrip-row-2"></div>
+        </div>
+
+        <button id="btn-collage-next" class="btn-gold">Walk down memory lane →</button>
+      </div>
+
+      <!-- Photo Zoom Lightbox -->
+      <div class="photo-lightbox hidden" id="photo-lightbox" role="dialog" aria-modal="true">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">✕</button>
+        <div class="lightbox-frame">
+          <div class="lightbox-media" id="lightbox-media"></div>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: A Walk Down Memory Lane -->
+    <section id="scene-memories" class="scene" data-theme="dark">
+      <div class="memories-stage">
+        <h2 class="section-heading" id="memories-title">A walk down memory lane</h2>
+        <p class="section-sub" id="memories-subtitle">swipe through 💕</p>
+
+        <div class="timeline-track">
+          <div class="timeline-line"></div>
+          <div class="polaroid-viewport" id="polaroid-viewport">
+            <div class="polaroid-carousel" id="polaroid-carousel"></div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="nav-arrow" id="mem-prev" aria-label="Previous memory">‹</button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+          <button class="nav-arrow" id="mem-next" aria-label="Next memory">›</button>
+        </div>
+
+        <button id="btn-memories-next" class="btn-gold">Keep going</button>
+      </div>
+    </section>
+
+    <!-- SCENE 7.5: Scratch-Off Birthday Coupons -->
+    <section id="scene-scratch" class="scene" data-theme="dark">
+      <div class="scratch-stage">
+        <h2 class="section-heading" id="scratch-title">Wait... 3 little gifts for you 🎁</h2>
+        <p class="section-sub" id="scratch-subtitle">
+          Scratch the gold cards to unlock your birthday coupons ✨
+        </p>
+
+        <div class="scratch-grid" id="scratch-grid"></div>
+
+        <div class="scratch-actions">
+          <button id="btn-scratch-reveal" class="btn-glass" type="button">Reveal All ✨</button>
+          <button id="btn-scratch-next" class="btn-gold hidden" type="button">Continue →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 8: Envelope & Handwritten Letter -->
+    <section id="scene-letter" class="scene" data-theme="dark">
+      <div class="letter-stage">
+        <!-- Envelope View -->
+        <div class="envelope-view" id="envelope-view">
+          <h2 class="section-heading" id="letter-pre-title">One last thing, Arina...</h2>
+          <p class="section-sub" id="letter-sub-title">Shubham wrote you a letter.</p>
+
+          <button class="envelope-box" id="envelope-box" aria-label="Open birthday letter">
+            <div class="envelope-back"></div>
+            <div class="envelope-paper-peek"></div>
+            <div class="envelope-left"></div>
+            <div class="envelope-right"></div>
+            <div class="envelope-bottom"></div>
+            <div class="envelope-flap" id="envelope-flap"></div>
+            <div class="wax-seal">❤️</div>
+          </button>
+
+          <p class="tap-label" id="letter-tap-text">Tap to open your letter</p>
+        </div>
+
+        <!-- Opened Letter Paper View -->
+        <div class="letter-card hidden" id="letter-card">
+          <div class="letter-paper">
+            <p class="letter-greeting" id="letter-greeting">Dear Arina,</p>
+            <p class="letter-opening" id="letter-opening">Happy Birthday ❤️ Baby</p>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signoff hidden" id="letter-signoff">
+              <p id="letter-closing">With all my love,</p>
+              <p class="letter-signature" id="letter-signature">— Shubham</p>
+            </div>
+            <div class="letter-corner-heart">💌</div>
+          </div>
+          <button id="btn-letter-next" class="btn-gold hidden">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 9: Grand Finale -->
+    <section id="scene-finale" class="scene" data-theme="dark">
+      <div class="finale-stage">
+        <p class="finale-caps" id="finale-top-text">HAPPY BIRTHDAY</p>
+        <h1 class="finale-name" id="finale-name">Arina!</h1>
+        <p class="finale-credit" id="finale-credit">Made with love, just for you — Shubham 💛</p>
+        <button id="btn-replay" class="btn-glass">Replay Surprise 🔄</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
